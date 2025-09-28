@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "367613657908",
+    "project_id": "flyshop-a3bc0",
+    "storage_bucket": "flyshop-a3bc0.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:367613657908:android:0a77b03f86f1f6312a5b61",
+        "android_client_info": {
+          "package_name": "com.flyshop.flyshop"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAcC9atMDlAENJ8w4CdNDBDV4bqBk3akOA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

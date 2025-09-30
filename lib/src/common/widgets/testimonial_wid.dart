@@ -30,8 +30,8 @@ class _TestimonialWidState extends State<TestimonialWid> {
               const Text(
                 "Our Reviews",
                 style: TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w500,
                   color: MyColors.black,
                 ),
               ),
@@ -58,8 +58,8 @@ class _TestimonialWidState extends State<TestimonialWid> {
                       child: Text(
                         "See All",
                         style: TextStyle(
-                          color: Colors.black,
-                          fontWeight: FontWeight.bold,
+                          color: Colors.blue,
+                          fontWeight: FontWeight.w400,
                         ),
                       ),
                     ),
@@ -135,15 +135,17 @@ class TestimonialCard extends StatelessWidget {
 
     return Container(
       padding: const EdgeInsets.all(16),
+      margin: EdgeInsets.all(8),
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: MyColors.black),
+        // border: Border.all(color: MyColors.primaryColorOfApp),
         boxShadow: const [
           BoxShadow(
             color: Colors.black12,
-            blurRadius: 10,
-            offset: Offset(0, 4),
+            blurRadius: 5,
+            spreadRadius: 1,
+            offset: Offset(0, 1),
           ),
         ],
       ),
@@ -232,7 +234,7 @@ class TestimonialCard extends StatelessWidget {
           Text(
             model.contents ??
                 'Lorem ipsum dolor sit amet this for the consectetur. Suspendisse quam...',
-            maxLines: 3,
+            maxLines: 2,
             overflow: TextOverflow.ellipsis,
             style: const TextStyle(color: Colors.grey),
           ),

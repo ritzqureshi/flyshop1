@@ -2,6 +2,7 @@ import 'package:bot_toast/bot_toast.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:ikotech/src/common/utils/theme/theme.dart';
 import 'package:ikotech/src/data/bloc/homeScreenState/home_screen_cubit.dart';
 import 'package:ikotech/src/data/bloc/loginState/login_state.dart';
 import 'package:ikotech/src/data/provider/internet_state.dart';
@@ -61,7 +62,9 @@ class _MyAppState extends State<MyApp> {
         title: Constant.companyName,
         debugShowCheckedModeBanner: false,
         routerConfig: AppRouter.router,
-        theme: _buildTheme(Brightness.light),
+        themeMode: ThemeMode.light,
+        theme: TAppTheme.lightTheme,
+        darkTheme: TAppTheme.darkTheme,
       ),
     );
   }

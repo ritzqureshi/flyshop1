@@ -33,8 +33,8 @@ class _BlogsWidState extends State<BlogsWid> {
               const Text(
                 "Enjoy Fresh Travel Blogs",
                 style: TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w500,
                   color: MyColors.black,
                 ),
               ),
@@ -58,8 +58,9 @@ class _BlogsWidState extends State<BlogsWid> {
                       child: Text(
                         "See All",
                         style: TextStyle(
-                          color: MyColors.black,
-                          fontWeight: FontWeight.bold,
+                          color: MyColors.blue,
+                          fontSize: 12,
+                          fontWeight: FontWeight.w400,
                         ),
                       ),
                     ),
@@ -143,53 +144,50 @@ class BlogsCard extends StatelessWidget {
         children: [
           SizedBox(
             height: 220,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 8),
-              child: Container(
-                decoration: BoxDecoration(
-                  border: Border.all(color: MyColors.black),
-                  borderRadius: BorderRadius.circular(28),
-                ),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(28),
-                  child: Stack(
-                    fit: StackFit.expand,
-                    children: [
-                      FunctionsUtils.buildCachedImage(
-                        travelBlog.featureImage!,
-                        fit: BoxFit.fill,
-                        width: double.infinity,
-                        // height: 140,
-                      ),
-                      Positioned(
-                        bottom: 0,
-                        left: 0,
-                        right: 0,
-                        child: Container(
-                          padding: const EdgeInsets.all(12),
-                          decoration: BoxDecoration(
-                            gradient: LinearGradient(
-                              colors: [
-                                Colors.transparent,
-                                Colors.black.withOpacity(0.7),
-                              ],
-                              begin: Alignment.topCenter,
-                              end: Alignment.bottomCenter,
-                            ),
-                          ),
-                          child: Text(
-                            travelBlog.blogHeading ?? "",
-                            style: const TextStyle(
-                              color: MyColors.black,
-                              fontWeight: FontWeight.w500,
-                            ),
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
+            child: Container(
+              decoration: BoxDecoration(
+                // border: Border.all(color: MyColors.black),
+                borderRadius: BorderRadius.circular(16),
+              ),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(24),
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    FunctionsUtils.buildCachedImage(
+                      travelBlog.featureImage!,
+                      fit: BoxFit.fill,
+                      width: double.infinity,
+                      // height: 140,
+                    ),
+                    Positioned(
+                      bottom: 0,
+                      left: 0,
+                      right: 0,
+                      child: Container(
+                        padding: const EdgeInsets.all(12),
+                        decoration: BoxDecoration(
+                          gradient: LinearGradient(
+                            colors: [
+                              Colors.transparent,
+                              Colors.black.withOpacity(0.7),
+                            ],
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
                           ),
                         ),
+                        child: Text(
+                          travelBlog.blogHeading ?? "Travel Blog",
+                          style: const TextStyle(
+                            color: MyColors.black,
+                            fontWeight: FontWeight.w500,
+                          ),
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                        ),
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               ),
             ),

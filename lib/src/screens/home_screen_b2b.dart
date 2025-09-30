@@ -3,6 +3,7 @@ import 'dart:math';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:ikotech/src/common/utils/colours.dart';
 import 'package:ikotech/src/common/utils/constant.dart';
@@ -119,6 +120,7 @@ class _HomeScreenB2bState extends State<HomeScreenB2b>
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: _buildAppBar(),
       drawer: CustomSideDrawer(userModel: userModel),
       backgroundColor: const Color.fromARGB(255, 237, 235, 235),
       body: SafeArea(
@@ -179,165 +181,61 @@ class _HomeScreenB2bState extends State<HomeScreenB2b>
                           .toList() ??
                       [];
 
-                  return Stack(
-                    children: [
-                      CarouselSlider(
-                        options: CarouselOptions(
-                          height: MediaQuery.of(context).size.height / 3.2,
-                          viewportFraction: 1.0,
-                          autoPlay: true,
-                          autoPlayInterval: const Duration(seconds: 4),
-                          enableInfiniteScroll: true,
-                          enlargeCenterPage: false,
-                        ),
-                        items: Constant.bannerImages.map((imagePath) {
-                          return Builder(
-                            builder: (BuildContext context) {
-                              return SizedBox(
-                                width: MediaQuery.of(context).size.width,
-                                child: imagePath.startsWith('http')
-                                    ? FunctionsUtils.buildCachedImage(
-                                        imagePath,
-                                        fit: BoxFit.cover,
-                                        width: double.infinity,
-                                        height:
-                                            MediaQuery.of(context).size.height /
-                                            3.5,
-                                      )
-                                    : Image.asset(imagePath, fit: BoxFit.fill),
-                              );
-                            },
-                          );
-                        }).toList(),
-                      ),
-                      Column(
-                        children: [
-                          Expanded(
-                            child: SingleChildScrollView(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Padding(
-                                    padding: const EdgeInsets.only(top: 10.0),
-                                    child: Row(
-                                      children: [
-                                        Container(
-                                          width: MediaQuery.of(
-                                            context,
-                                          ).size.width,
-                                          margin: const EdgeInsets.only(
-                                            top: 47,
-                                          ),
-                                          child: Row(
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.spaceBetween,
-                                            children: [
-                                              Container(
-                                                decoration: BoxDecoration(
-                                                  borderRadius:
-                                                      BorderRadius.circular(7),
-                                                  color: MyColors.white
-                                                      .withOpacity(.4),
-                                                ),
-                                                margin: const EdgeInsets.only(
-                                                  left: 10,
-                                                ),
-                                                child: Builder(
-                                                  builder: (context) =>
-                                                      GestureDetector(
-                                                        onTap: () =>
-                                                            Scaffold.of(
-                                                              context,
-                                                            ).openDrawer(),
-                                                        child: const Icon(
-                                                          CupertinoIcons.bars,
-                                                          color: MyColors.black,
-                                                          size: 35,
-                                                        ),
-                                                      ),
-                                                ),
-                                              ),
-                                              Container(
-                                                margin: const EdgeInsets.only(
-                                                  right: 20,
-                                                ),
-                                                child:
-                                                    FunctionsUtils.buildCachedImage(
-                                                      Constant.companyLogo,
-                                                      width: 100,
-                                                      fit: BoxFit.cover,
-                                                    ),
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                  const SizedBox(height: 30),
-                                  headerBoxData == null
-                                      ? const CommonSectionShimmer()
-                                      : HeaderBoxHomeWid(
-                                          enabledItems: enabledItems,
-                                        ),
-                                  const SizedBox(height: 20),
-                                  airlineOffer == null
-                                      ? const CommonSectionShimmer()
-                                      : AirlineOfferWid(
-                                          destination: airlineOffer,
-                                        ),
-                                  const SizedBox(height: 20),
-                                  // couponOfferList == null
-                                  //     ? const CommonSectionShimmer()
-                                  //     : CouponOfferWid(
-                                  //         destination: couponOfferList,
-                                  //       ),
-                                  nonPopupOffers.isEmpty
-                                      ? const CommonSectionShimmer()
-                                      : OffersDealsWidget(
-                                          offers: nonPopupOffers,
-                                        ),
-                                  const SizedBox(height: 20),
-                                  whywithUs == null
-                                      ? const CommonSectionShimmer()
-                                      : WhyWithUsWid(offers: whywithUs),
-                                  const SizedBox(height: 20),
-                                  popularDestination == null
-                                      ? const CommonSectionShimmer()
-                                      : PopularDestinationWid(
-                                          destination: popularDestination,
-                                        ),
-                                  const SizedBox(height: 20),
-                                  topFlightRoute == null
-                                      ? const CommonSectionShimmer()
-                                      : TopFlightRouteWid(
-                                          destination: topFlightRoute,
-                                        ),
-                                  const SizedBox(height: 20),
-                                  travelBlog == null
-                                      ? const CommonSectionShimmer()
-                                      : BlogsWid(destination: travelBlog),
-                                  const SizedBox(height: 20),
-                                  testmonial == null
-                                      ? const CommonSectionShimmer()
-                                      : TestimonialWid(testimonial: testmonial),
-                                  const SizedBox(height: 20),
-                                  frequentlyAksQuestion == null
-                                      ? const CommonSectionShimmer()
-                                      : Container(
-                                          padding: EdgeInsets.all(20),
-                                          child: FrequentlyAskQuestion(
-                                            dataa: frequentlyAksQuestion,
-                                          ),
-                                        ),
-                                  const SizedBox(height: 20),
-                                ],
+                  return SingleChildScrollView(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        airlineOffer == null
+                            ? const CommonSectionShimmer()
+                            : AirlineOfferWid(destination: airlineOffer),
+                        const SizedBox(height: 20),
+                        headerBoxData == null
+                            ? const CommonSectionShimmer()
+                            : HeaderBoxHomeWid(enabledItems: enabledItems),
+                        // couponOfferList == null
+                        //     ? const CommonSectionShimmer()
+                        //     : CouponOfferWid(
+                        //         destination: couponOfferList,
+                        //       ),
+                        const SizedBox(height: 20),
+
+                        nonPopupOffers.isEmpty
+                            ? const CommonSectionShimmer()
+                            : OffersDealsWidget(offers: nonPopupOffers),
+                        const SizedBox(height: 20),
+                        whywithUs == null
+                            ? const CommonSectionShimmer()
+                            : WhyWithUsWid(offers: whywithUs),
+                        const SizedBox(height: 20),
+                        popularDestination == null
+                            ? const CommonSectionShimmer()
+                            : PopularDestinationWid(
+                                destination: popularDestination,
                               ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
+                        const SizedBox(height: 20),
+                        topFlightRoute == null
+                            ? const CommonSectionShimmer()
+                            : TopFlightRouteWid(destination: topFlightRoute),
+                        const SizedBox(height: 20),
+                        travelBlog == null
+                            ? const CommonSectionShimmer()
+                            : BlogsWid(destination: travelBlog),
+                        const SizedBox(height: 20),
+                        testmonial == null
+                            ? const CommonSectionShimmer()
+                            : TestimonialWid(testimonial: testmonial),
+                        const SizedBox(height: 20),
+                        frequentlyAksQuestion == null
+                            ? const CommonSectionShimmer()
+                            : Container(
+                                padding: EdgeInsets.all(20),
+                                child: FrequentlyAskQuestion(
+                                  dataa: frequentlyAksQuestion,
+                                ),
+                              ),
+                        const SizedBox(height: 20),
+                      ],
+                    ),
                   );
                 },
               ),
@@ -404,7 +302,7 @@ class _HomeScreenB2bState extends State<HomeScreenB2b>
   }
 
   //----onRefresh -----
-  onRefresh() async {
+  Future<void> onRefresh() async {
     await Future.delayed(const Duration(milliseconds: 1000)).then((value) {
       fetchHomeData();
     });
@@ -422,4 +320,99 @@ class _HomeScreenB2bState extends State<HomeScreenB2b>
     userModel = SessionManager.getCostumereDataLocally();
     getLog(userModel, "userModel");
   }
+
+  PreferredSize _buildAppBar() {
+    return PreferredSize(
+      preferredSize: Size(double.maxFinite, 40),
+      child: AppBar(
+        backgroundColor: Colors.transparent,
+        systemOverlayStyle: SystemUiOverlayStyle(
+          statusBarIconBrightness: Brightness.dark,
+          statusBarColor: Colors.transparent,
+        ),
+        actionsPadding: EdgeInsets.only(right: 16),
+        actions: [
+          FunctionsUtils.buildCachedImage(
+            Constant.companyLogo,
+            // width: 100,
+            // fit: BoxFit.cover,
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget appBarRow() {
+    return Padding(
+      padding: const EdgeInsets.only(top: 10.0),
+      child: Row(
+        children: [
+          Container(
+            width: MediaQuery.of(context).size.width,
+            margin: const EdgeInsets.only(top: 47),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Container(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(7),
+                    color: MyColors.white.withOpacity(.4),
+                  ),
+                  margin: const EdgeInsets.only(left: 10),
+                  child: Builder(
+                    builder: (context) => GestureDetector(
+                      onTap: () => Scaffold.of(context).openDrawer(),
+                      child: const Icon(
+                        CupertinoIcons.bars,
+                        color: MyColors.black,
+                        size: 35,
+                      ),
+                    ),
+                  ),
+                ),
+                Container(
+                  margin: const EdgeInsets.only(right: 20),
+                  child: FunctionsUtils.buildCachedImage(
+                    Constant.companyLogo,
+                    width: 100,
+                    fit: BoxFit.cover,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }
+
+/*CarouselSlider(
+                        options: CarouselOptions(
+                          height: MediaQuery.of(context).size.height / 3.2,
+                          viewportFraction: 1.0,
+                          autoPlay: true,
+                          autoPlayInterval: const Duration(seconds: 4),
+                          enableInfiniteScroll: true,
+                          enlargeCenterPage: false,
+                        ),
+                        items: Constant.bannerImages.map((imagePath) {
+                          return Builder(
+                            builder: (BuildContext context) {
+                              return SizedBox(
+                                width: MediaQuery.of(context).size.width,
+                                child: imagePath.startsWith('http')
+                                    ? FunctionsUtils.buildCachedImage(
+                                        imagePath,
+                                        fit: BoxFit.cover,
+                                        width: double.infinity,
+                                        height:
+                                            MediaQuery.of(context).size.height /
+                                            3.5,
+                                      )
+                                    : Image.asset(imagePath, fit: BoxFit.fill),
+                              );
+                            },
+                          );
+                        }).toList(),
+                      ),*/

@@ -16,37 +16,47 @@ class FrequentlyAskQuestion extends StatefulWidget {
 class _FrequentlyAskQuestionState extends State<FrequentlyAskQuestion> {
   String selectingQuest = '';
   int selectedIndex = 0;
+
   @override
   Widget build(BuildContext context) {
-   List<String> categories = [];
-Set<String> uniqueCategories = {};
+    List<String> categories = [];
+    Set<String> uniqueCategories = {};
 
-for (var item in widget.dataa) {
-  final category = (item.category ?? "").trim();
-  getLog(item.agentId, "categorycategory");
-  if (category.isNotEmpty && uniqueCategories.add(category)) {
-    categories.add(category);
-  }
-}
+    for (var item in widget.dataa) {
+      final category = (item.category ?? "").trim();
+      getLog(item.agentId, "categorycategory");
+      if (category.isNotEmpty && uniqueCategories.add(category)) {
+        categories.add(category);
+      }
+    }
 
-// optional: keep track of selected category, but not filtering
-if (categories.isNotEmpty) {
-  if (selectedIndex >= categories.length) {
-    selectedIndex = 0;
-  }
-  selectingQuest = categories[selectedIndex];
-} else {
-  selectingQuest = "";
-  selectedIndex = 0;
-}
+    // optional: keep track of selected category, but not filtering
+    if (categories.isNotEmpty) {
+      if (selectedIndex >= categories.length) {
+        selectedIndex = 0;
+      }
+      selectingQuest = categories[selectedIndex];
+    } else {
+      selectingQuest = "";
+      selectedIndex = 0;
+    }
 
-// 👇 show all questions, no filtering
-final filteredQuestion = widget.dataa;
+    // 👇 show all questions, no filtering
+    final filteredQuestion = widget.dataa;
     return Container(
+      margin: EdgeInsets.all(8),
       decoration: BoxDecoration(
         color: MyColors.white,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Colors.black),
+        borderRadius: BorderRadius.circular(16),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.grey.withValues(alpha: 0.5),
+            spreadRadius: 1,
+            blurRadius: 5,
+            offset: const Offset(3, 6),
+          ),
+        ],
+        // border: Border.all(color: Colors.black),
       ),
       child: Padding(
         padding: const EdgeInsets.all(18.0),
@@ -59,12 +69,10 @@ final filteredQuestion = widget.dataa;
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text(
-                    "Frequently Asked Questions",
-                    style: TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
-                      color: MyColors.black,
+                  Expanded(
+                    child:  Text(
+                      "Frequently Asked Questions",
+                      style: Theme.of(context).textTheme.headlineSmall,
                     ),
                   ),
                 ],
@@ -106,7 +114,7 @@ final filteredQuestion = widget.dataa;
             //     },
             //   ),
             // ),
-            const SizedBox(height: 10),
+            const SizedBox(height: 8),
 
             // Offers Horizontal Scroll
             Column(
@@ -130,34 +138,24 @@ class FAQCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return faq.question != ''
-        ? Container(
-            // elevation: 4,
-            // margin: const EdgeInsets.symmetric(horizontal: 6, vertical: 0),
-            // shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-            child: ExpansionTile(
-              title: Text(
-                faq.question ?? "",
-                style: const TextStyle(
-                  fontWeight: FontWeight.bold,
-                  color: MyColors.black,
-
-                  fontSize: 16,
-                ),
-              ),
-              subtitle: Text(
-                faq.category ?? "",
-                style: const TextStyle(color: Colors.grey),
-              ),
-              children: [
-                Padding(
-                  padding: const EdgeInsets.all(16.0),
-                  child: Text(
-                    faq.answer ?? "",
-                    style: const TextStyle(fontSize: 14, color: MyColors.black),
-                  ),
-                ),
-              ],
+        ? ExpansionTile(
+            title: Text(
+              faq.question ?? "",
+              style: Theme.of(context).textTheme.titleSmall,
             ),
+            subtitle: Text(
+              faq.category ?? "",
+              style: const TextStyle(color: Colors.grey),
+            ),
+            children: [
+              Padding(
+                padding: const EdgeInsets.all(16.0),
+                child: Text(
+                  faq.answer ?? "",
+                  style: Theme.of(context).textTheme.labelLarge,
+                ),
+              ),
+            ],
           )
         : SizedBox.shrink();
   }

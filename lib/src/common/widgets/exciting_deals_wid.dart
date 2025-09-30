@@ -26,8 +26,8 @@ class WhyWithUsWid extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   maxLines: 1,
                   style: TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.bold,
+                    fontSize: 16,
+                    fontWeight: FontWeight.w500,
                     color: MyColors.black,
                   ),
                 ),
@@ -52,14 +52,14 @@ class WhyWithUsWid extends StatelessWidget {
                       child: Text(
                         "See All",
                         style: TextStyle(
-                          color: MyColors.black,
-                          fontWeight: FontWeight.bold,
+                          color: MyColors.blue,
+                          fontSize: 12,
+                          fontWeight: FontWeight.w400,
                         ),
                       ),
                     ),
                     Image(
                       color: MyColors.primaryColorOfApp,
-
                       image: AssetImage("assets/icons/seeAllIcon.png"),
                       height: 14,
                     ),
@@ -69,7 +69,7 @@ class WhyWithUsWid extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: 8),
         CarouselSlider.builder(
           itemCount: offers.length,
           itemBuilder: (context, index, realIdx) {
@@ -80,7 +80,7 @@ class WhyWithUsWid extends StatelessWidget {
             );
           },
           options: CarouselOptions(
-            height: 140,
+            height: 100,
             autoPlay: true,
             viewportFraction: 1.0,
             enlargeCenterPage: false,
@@ -169,95 +169,93 @@ class ExcitingDealsCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.symmetric(vertical: 6),
+      padding: EdgeInsets.only(left: 8),
       decoration: BoxDecoration(
-        gradient: LinearGradient(
+        color: Colors.white,
+        /*gradient: LinearGradient(
           colors: [Colors.white, Colors.grey.shade50],
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-        ),
+        ),*/
         borderRadius: BorderRadius.circular(22),
-        boxShadow: [
+        /*boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.08),
             blurRadius: 12,
             offset: const Offset(0, 6),
           ),
-        ],
+        ],*/
       ),
       child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           // Left Icon/Image inside floating circle
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
-            child: Container(
-              padding: const EdgeInsets.all(10),
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                gradient: LinearGradient(
-                  colors: [
-                    MyColors.primaryColorOfApp.withOpacity(0.9),
-                    MyColors.primaryColorOfApp.withOpacity(0.7),
-                  ],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
-                ),
-                boxShadow: [
-                  BoxShadow(
-                    color: MyColors.primaryColorOfApp.withOpacity(0.3),
-                    blurRadius: 8,
-                    offset: const Offset(2, 4),
-                  ),
+          Container(
+            padding: const EdgeInsets.all(4),
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              gradient: LinearGradient(
+                colors: [
+                  MyColors.primaryColorOfApp.withOpacity(0.9),
+                  MyColors.primaryColorOfApp.withOpacity(0.7),
                 ],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
               ),
-              child: ClipOval(
-                child: FunctionsUtils.buildCachedImage(
-                  offer?.icon ?? "",
-                  width: 48,
-                  height: 48,
-                  fit: BoxFit.cover,
+              boxShadow: [
+                BoxShadow(
+                  color: MyColors.primaryColorOfApp.withOpacity(0.3),
+                  blurRadius: 8,
+                  offset: const Offset(2, 4),
                 ),
+              ],
+            ),
+            child: ClipOval(
+              child: FunctionsUtils.buildCachedImage(
+                offer?.icon ?? "",
+                width: 48,
+                height: 48,
+                fit: BoxFit.cover,
               ),
             ),
           ),
-
+          SizedBox(width: 8),
           // Text content
           Expanded(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 6),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    offer?.heading ?? "",
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      fontSize: 17,
-                      fontWeight: FontWeight.bold,
-                      color: MyColors.black,
-                    ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  offer?.heading ?? "",
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w500,
+                    color: MyColors.black,
                   ),
-                  const SizedBox(height: 6),
-                  Text(
-                    offer?.contents ?? "",
-                    maxLines: 3,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: 13,
-                      color: Colors.grey.shade700,
-                      height: 1.4,
-                    ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  offer?.contents ?? "",
+                  maxLines: 3,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: Colors.grey.shade700,
+                    fontWeight: FontWeight.w400,
+                    height: 1.4,
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
-
+          SizedBox(width: 8),
           // Decorative arrow
-          Padding(
-            padding: const EdgeInsets.only(right: 12),
-            child: Icon(
+          IconButton(
+            onPressed: (){},
+            icon: Icon(
               Icons.arrow_forward_ios,
               size: 16,
               color: MyColors.primaryColorOfApp.withOpacity(0.8),

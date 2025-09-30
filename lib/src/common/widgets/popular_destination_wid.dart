@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:hive_flutter/adapters.dart';
 import 'package:ikotech/src/common/utils/constant.dart';
 import 'package:ikotech/src/common/widgets/webview_wid.dart';
 import 'package:ikotech/src/data/model/HomeModel/popular_destination_model.dart';
@@ -22,13 +24,12 @@ class PopularDestinationWid extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
-                "Popular Destination",
-                style: TextStyle(
-                  fontSize: 20,
-                  color: MyColors.black,
-                  fontWeight: FontWeight.bold,
+              Expanded(
+                child: Text(
+                  "Popular Destination",
+                  style: Theme.of(context).textTheme.headlineMedium,
                 ),
               ),
               GestureDetector(
@@ -52,8 +53,9 @@ class PopularDestinationWid extends StatelessWidget {
                       child: Text(
                         "See All",
                         style: TextStyle(
-                          color: Colors.black,
-                          fontWeight: FontWeight.bold,
+                          color: Colors.blue,
+                          fontSize: 12,
+                          fontWeight: FontWeight.w400,
                         ),
                       ),
                     ),
@@ -68,18 +70,14 @@ class PopularDestinationWid extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(height: 12),
-
-        // Category Tabs
-
-        // Offers Horizontal Scroll
+        const SizedBox(height: 8),
         SizedBox(
-          height: 200,
+          height: 424,
           child: ListView.separated(
             padding: const EdgeInsets.symmetric(horizontal: 16),
             scrollDirection: Axis.horizontal,
             itemCount: destination.length,
-            separatorBuilder: (_, __) => const SizedBox(width: 12),
+            separatorBuilder: (_, _) => const SizedBox(width: 16),
             itemBuilder: (context, index) {
               final offer = destination[index];
               return DestinationCard(destination: offer);
@@ -113,66 +111,83 @@ class DestinationCard extends StatelessWidget {
         // handle tap
       },
       child: Container(
-        width: 300,
-        height: 200,
-        decoration: BoxDecoration(borderRadius: BorderRadius.circular(20)),
-        clipBehavior: Clip.antiAlias,
-        child: Stack(
-          children: [
-            // Background Image
-            Positioned.fill(
-              child: FunctionsUtils.buildCachedImage(
-                destination.image ?? "",
-                fit: BoxFit.cover,
-              ),
+        margin: EdgeInsets.symmetric(vertical: 8),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(16),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.grey.withValues(alpha: 0.5),
+              blurRadius: 2,
+              spreadRadius: 1,
+              offset: const Offset(0, 1),
             ),
-
-            // Dark gradient overlay
-            Positioned.fill(
-              child: Container(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    colors: [
-                      Colors.black.withOpacity(0.3),
-                      Colors.black.withOpacity(0.1),
-                    ],
-                    begin: Alignment.bottomCenter,
-                    end: Alignment.topCenter,
-                  ),
+          ],
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              // width: 300,
+              height: 300,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.only(
+                  topLeft: Radius.circular(16),
+                  topRight: Radius.circular(16),
                 ),
               ),
+              clipBehavior: Clip.antiAlias,
+              child: FunctionsUtils.buildCachedImage(
+                destination.image ?? "",
+                fit: BoxFit.contain,
+              ),
             ),
-
             // Text content at bottom
-            Positioned(
-              left: 16,
-              bottom: 16,
-              right: 16,
+            Padding(
+              padding: const EdgeInsets.symmetric(
+                horizontal: 16.0,
+                vertical: 8.0,
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    destination.location ?? "",
+                    destination.location ?? "Destination Location",
                     style: const TextStyle(
-                      color: Colors.white,
-                      fontWeight: FontWeight.bold,
-                      fontSize: 20,
+                      color: Colors.black,
+                      fontWeight: FontWeight.w600,
+                      fontSize: 16,
                     ),
                   ),
-                  const SizedBox(height: 4),
                   Text(
-                    destination.packageType ?? "",
-                    style: const TextStyle(color: Colors.white, fontSize: 14),
+                    destination.packageType ?? "Package Type",
+                    style: const TextStyle(color: Colors.black, fontSize: 14),
                   ),
-                  const SizedBox(height: 8),
-                  Text(
-                    "Starting at INR 1999",
+                  const SizedBox(height: 16),
+                  RichText(
+                    text: TextSpan(
+                      text: "From",
+                      style: TextStyle(fontSize: 12, color: Colors.grey),
+                      children: [
+                        TextSpan(
+                          text: " INR 1999",
+                          style: TextStyle(
+                            fontSize: 24,
+                            color: MyColors.primaryColorOfApp,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  /*Text(
+                    "From INR 1999",
                     style: TextStyle(
-                      color: MyColors.white,
-                      fontWeight: FontWeight.bold,
+                      color: MyColors.black,
+                      fontWeight: FontWeight.w400,
                       fontSize: 14,
                     ),
-                  ),
+                  ),*/
                 ],
               ),
             ),

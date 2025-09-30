@@ -19,7 +19,7 @@ class _OffersDealsWidgetState extends State<OffersDealsWidget> {
   int selectedIndex = 0;
 
   @override
-  Widget build(BuildContext context) {   
+  Widget build(BuildContext context) {
     List<String> categories = [];
     Set<String> uniqueCategories = {};
 
@@ -58,12 +58,10 @@ class _OffersDealsWidgetState extends State<OffersDealsWidget> {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              const Text(
-                "Offers & Deals",
-                style: TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold,
-                  color: MyColors.black,
+              Expanded(
+                child: Text(
+                  "Offers & Deals",
+                  style: Theme.of(context).textTheme.headlineMedium,
                 ),
               ),
               GestureDetector(
@@ -89,8 +87,9 @@ class _OffersDealsWidgetState extends State<OffersDealsWidget> {
                       child: Text(
                         "See All",
                         style: TextStyle(
-                          color: Colors.black,
-                          fontWeight: FontWeight.bold,
+                          color: Colors.blue,
+                          fontSize: 12,
+                          fontWeight: FontWeight.w400,
                         ),
                       ),
                     ),
@@ -114,7 +113,7 @@ class _OffersDealsWidgetState extends State<OffersDealsWidget> {
             padding: const EdgeInsets.symmetric(horizontal: 16),
             scrollDirection: Axis.horizontal,
             itemCount: categories.length,
-            separatorBuilder: (_, __) => const SizedBox(width: 10),
+            separatorBuilder: (_, _) => const SizedBox(width: 4),
             itemBuilder: (context, index) {
               final selected = selectedIndex == index;
               return categories[index] != "Popup"
@@ -126,17 +125,20 @@ class _OffersDealsWidgetState extends State<OffersDealsWidget> {
                         getLog(selectingOffer, "title");
                       },
                       child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 20),
+                        padding: const EdgeInsets.symmetric(horizontal: 24),
                         decoration: BoxDecoration(
-                          color: selected ? MyColors.primaryColorOfApp : Colors.grey.shade100,
-                          borderRadius: BorderRadius.circular(22),
+                          color: selected
+                              ? MyColors.primaryColorOfApp
+                              : Colors.grey.shade100,
+                          borderRadius: BorderRadius.circular(16),
                         ),
                         alignment: Alignment.center,
                         child: Text(
                           categories[index],
                           style: TextStyle(
                             color: selected ? Colors.white : Colors.black87,
-                            fontWeight: FontWeight.w600,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w400,
                           ),
                         ),
                       ),
@@ -147,7 +149,7 @@ class _OffersDealsWidgetState extends State<OffersDealsWidget> {
         ),
         const SizedBox(height: 16),
         SizedBox(
-          height: 330,
+          height: 464,
           child: filteredOffers.isEmpty
               ? const Center(
                   child: Text(
@@ -159,7 +161,7 @@ class _OffersDealsWidgetState extends State<OffersDealsWidget> {
                   padding: const EdgeInsets.symmetric(horizontal: 16),
                   scrollDirection: Axis.horizontal,
                   itemCount: filteredOffers.length,
-                  separatorBuilder: (_, __) => const SizedBox(width: 12),
+                  separatorBuilder: (_, _) => const SizedBox(width: 16),
                   itemBuilder: (context, index) {
                     final offer = filteredOffers[index];
                     return OfferCard(offer: offer);
@@ -292,7 +294,6 @@ class _OffersDealsWidgetState extends State<OffersDealsWidget> {
 //   }
 // }
 
-
 class OfferCard extends StatelessWidget {
   final OfferModel offer;
 
@@ -301,15 +302,16 @@ class OfferCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 260,
+      margin: EdgeInsets.symmetric(vertical: 8),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(22),
         color: Colors.white,
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.08),
-            blurRadius: 12,
-            offset: const Offset(0, 6),
+            color: Colors.grey.withValues(alpha: 0.5),
+            blurRadius: 2,
+            spreadRadius: 1,
+            offset: const Offset(0, 1),
           ),
         ],
       ),
@@ -319,13 +321,18 @@ class OfferCard extends StatelessWidget {
           // Image + Badge Icon
           Stack(
             children: [
-              ClipRRect(
-                borderRadius: const BorderRadius.vertical(top: Radius.circular(22)),
+              Container(
+                height: 294,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.only(
+                    topLeft: Radius.circular(16),
+                    topRight: Radius.circular(16),
+                  ),
+                ),
+                clipBehavior: Clip.antiAlias,
                 child: FunctionsUtils.buildCachedImage(
                   offer.image ?? "",
-                  fit: BoxFit.cover,
-                  width: double.infinity,
-                  height: 160,
+                  fit: BoxFit.contain,
                 ),
               ),
               Positioned(
@@ -357,36 +364,38 @@ class OfferCard extends StatelessWidget {
           ),
 
           // Content
-          Padding(
-            padding: const EdgeInsets.all(14),
+          Container(
+            padding: const EdgeInsets.all(8),
+            height: 140,
+            width: MediaQuery.of(context).size.width - 100,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  offer.name ?? "",
+                  offer.name ?? "Best Bookings",
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 18,
-                    color: MyColors.black,
-                  ),
+                  style: Theme.of(context).textTheme.headlineSmall,
                 ),
-                const SizedBox(height: 6),
+                const SizedBox(height: 4),
                 Text(
-                  offer.description ?? "",
+                  offer.description ?? "...",
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    fontSize: 13,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w400,
                     color: Colors.grey.shade700,
                   ),
                 ),
-                const SizedBox(height: 16),
-
+                // const SizedBox(height: 16),
+                Spacer(),
                 // Coupon code section
                 Container(
-                  padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 12),
+                  padding: const EdgeInsets.symmetric(
+                    vertical: 10,
+                    horizontal: 12,
+                  ),
                   decoration: BoxDecoration(
                     color: Colors.grey.shade50,
                     borderRadius: BorderRadius.circular(16),
@@ -398,15 +407,15 @@ class OfferCard extends StatelessWidget {
                       const Text(
                         "Use Code",
                         style: TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w600,
+                          fontSize: 12,
+                          fontWeight: FontWeight.w400,
                           color: MyColors.black,
                         ),
                       ),
                       Container(
                         padding: const EdgeInsets.symmetric(
                           vertical: 8,
-                          horizontal: 20,
+                          horizontal: 16,
                         ),
                         decoration: BoxDecoration(
                           gradient: LinearGradient(
@@ -415,10 +424,12 @@ class OfferCard extends StatelessWidget {
                               MyColors.primaryColorOfApp.withOpacity(0.8),
                             ],
                           ),
-                          borderRadius: BorderRadius.circular(25),
+                          borderRadius: BorderRadius.circular(8),
                           boxShadow: [
                             BoxShadow(
-                              color: MyColors.primaryColorOfApp.withOpacity(0.4),
+                              color: MyColors.primaryColorOfApp.withOpacity(
+                                0.4,
+                              ),
                               blurRadius: 8,
                               offset: const Offset(0, 4),
                             ),
@@ -428,6 +439,7 @@ class OfferCard extends StatelessWidget {
                           "NEWDAYGO",
                           style: TextStyle(
                             color: Colors.white,
+                            fontSize: 12,
                             fontWeight: FontWeight.bold,
                             letterSpacing: 1,
                           ),

@@ -236,8 +236,8 @@ class TopFlightRouteWid extends StatelessWidget {
               const Text(
                 "Top Flight Route",
                 style: TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w500,
                   color: MyColors.black,
                 ),
               ),
@@ -261,8 +261,9 @@ class TopFlightRouteWid extends StatelessWidget {
                       child: const Text(
                         "See All",
                         style: TextStyle(
-                          color: MyColors.primaryColorOfApp,
-                          fontWeight: FontWeight.bold,
+                          color: MyColors.blue,
+                          fontSize: 12,
+                          fontWeight: FontWeight.w400,
                         ),
                       ),
                     ),
@@ -277,14 +278,13 @@ class TopFlightRouteWid extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(height: 12),
-
+        const SizedBox(height: 8),
         // Horizontal Scroll List
         SizedBox(
           height: MediaQuery.of(context).size.height * 0.28,
           child: ListView.builder(
             scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(horizontal: 12),
+            padding: const EdgeInsets.symmetric(horizontal: 16),
             itemCount: destination.length,
             itemBuilder: (context, index) {
               return FlightDealCard(deal: destination[index]);
@@ -306,21 +306,19 @@ class FlightDealCard extends StatelessWidget {
     return Container(
       width: MediaQuery.of(context).size.width * 0.55,
       margin: EdgeInsets.only(
-        right: MediaQuery.of(context).size.width * 0.03,
-        top: 8,
-        bottom: 8,
+        right: 4
       ),
-      padding: const EdgeInsets.all(14),
+      padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         color: MyColors.white,
         borderRadius: BorderRadius.circular(16),
-        boxShadow: [
+        /*boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.08),
             blurRadius: 8,
             offset: const Offset(0, 4),
           ),
-        ],
+        ],*/
         border: Border.all(color: Colors.grey.shade300),
       ),
       child: Column(
@@ -337,8 +335,7 @@ class FlightDealCard extends StatelessWidget {
               fontWeight: FontWeight.w500,
             ),
           ),
-          const SizedBox(height: 12),
-
+          const SizedBox(height: 8),
           // Route
           Row(
             children: [
@@ -355,17 +352,17 @@ class FlightDealCard extends StatelessWidget {
                     deal.departairport ?? "",
                     style: const TextStyle(
                       color: Colors.black,
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w500,
                     ),
                   ),
-                  const SizedBox(height: 26),
+                  const SizedBox(height: 24),
                   Text(
                     deal.arriveairport ?? "",
                     style: const TextStyle(
                       color: Colors.black,
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w500,
                     ),
                   ),
                 ],
@@ -380,15 +377,15 @@ class FlightDealCard extends StatelessWidget {
             "Starting from",
             style: TextStyle(color: Colors.black54, fontSize: 12),
           ),
-          const SizedBox(height: 6),
+          const SizedBox(height: 4),
           Row(
             children: [
               Text(
                 "₹${deal.price ?? "1999"}",
                 style: const TextStyle(
                   color: MyColors.primaryColorOfApp,
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w500,
                 ),
               ),
               Spacer(),
@@ -406,16 +403,17 @@ class FlightDealCard extends StatelessWidget {
                   );
                 },
                 child: Container(
-                  padding: EdgeInsets.all(5),
+                  padding: EdgeInsets.symmetric(vertical: 8, horizontal: 16),
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(6),
+                    borderRadius: BorderRadius.circular(8),
                     color: MyColors.primaryColorOfApp,
                   ),
                   child: Text(
                     "Book",
                     style: TextStyle(
                       color: MyColors.white,
-                      fontWeight: FontWeight.bold,
+                      fontSize: 12,
+                      fontWeight: FontWeight.w400,
                     ),
                   ),
                 ),

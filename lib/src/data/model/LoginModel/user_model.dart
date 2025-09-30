@@ -1,3 +1,15 @@
+const loginDummyRes = {
+  "message": "Login successful",
+  "status": true,
+  "user": {
+    "id": "101",
+    "email": "akhand27@gmail.com",
+    "mobile": "9876543210",
+    "name": "akhand",
+  },
+  "token": "dummy_token_12345",
+};
+
 class UserModel {
   String? message;
   bool? status;
@@ -14,7 +26,7 @@ class UserModel {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data =  <String, dynamic>{};
+    final Map<String, dynamic> data = <String, dynamic>{};
     data['message'] = message;
     data['status'] = status;
     if (user != null) {

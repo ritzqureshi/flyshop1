@@ -19,21 +19,20 @@ class HeaderBoxHomeWid extends StatelessWidget {
     final List<String> totalItems = List<String>.from(enabledItems);
 
     return Padding(
-      padding: const EdgeInsets.only(top: 12.0),
-      child: SizedBox(
-        height: 140, // increased height
-        child: SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: Row(
-            children: totalItems.map((key) {
-              return Padding(
-                padding: const EdgeInsets.only(right: 16.0),
-                child: _buildFancyFeatureTile(context, key),
-              );
-            }).toList(),
-          ),
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: GridView.builder(
+        shrinkWrap: true,
+        physics: const NeverScrollableScrollPhysics(),
+        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: 4,
+          crossAxisSpacing: 8,
+          mainAxisSpacing: 8,
+          childAspectRatio: 1.0,
         ),
+        itemCount: totalItems.length,
+        itemBuilder: (context, index) {
+          return _buildFancyFeatureTile(context, totalItems[index]);
+        },
       ),
     );
   }
@@ -80,55 +79,34 @@ class HeaderBoxHomeWid extends StatelessWidget {
         }
       },
       child: Container(
-        width: 130,
-        height: 110,
         decoration: BoxDecoration(
-          gradient: LinearGradient(
+          color: Colors.white,
+          /*gradient: LinearGradient(
             colors: [Colors.white, Colors.blue.shade50],
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
-          ),
+          ),*/
           borderRadius: BorderRadius.circular(20),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withOpacity(0.08),
-              blurRadius: 12,
-              spreadRadius: 2,
-              offset: const Offset(4, 6), // soft shadow
-            ),
-          ],
         ),
+        padding: const EdgeInsets.all(12),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisSize: MainAxisSize.min,
           children: [
-            Container(
-              padding: const EdgeInsets.all(10),
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                gradient: LinearGradient(
-                  colors: [Colors.blue.shade400, Colors.blue.shade600],
-                  begin: Alignment.topLeft,
-                  end: Alignment.bottomRight,
+            Flexible(child: _getIconForKey(key)),
+            const SizedBox(height: 8),
+            Flexible(
+              child: Text(
+                _capitalize(key).toUpperCase(),
+                overflow: TextOverflow.ellipsis,
+                textAlign: TextAlign.center,
+                maxLines: 2,
+                style: const TextStyle(
+                  fontSize: 10,
+                  fontWeight: FontWeight.w400,
+                  color: Colors.black,
+                  letterSpacing: 0.3,
                 ),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.blue.withOpacity(0.3),
-                    blurRadius: 10,
-                    spreadRadius: 1,
-                    offset: const Offset(2, 4),
-                  ),
-                ],
-              ),
-              child: _getIconForKey(key), // existing icon builder
-            ),
-            const SizedBox(height: 10),
-            Text(
-              _capitalize(key).toUpperCase(),
-              style: const TextStyle(
-                fontSize: 14.5,
-                fontWeight: FontWeight.bold,
-                color: Colors.black,
-                letterSpacing: 0.3,
               ),
             ),
           ],
@@ -153,7 +131,7 @@ class HeaderBoxHomeWid extends StatelessWidget {
   Widget getAssetOrIcon({
     required String assetPath,
     required IconData iconsFallback,
-    double size = 33.0,
+    double size = 32.0,
     Color? color,
   }) {
     return FutureBuilder<bool>(
@@ -161,14 +139,8 @@ class HeaderBoxHomeWid extends StatelessWidget {
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.done &&
             snapshot.data == true) {
-          return Image.asset(
-            assetPath,
-            width: size,
-            height: size,
-            // color: color,
-          );
+          return Image.asset(assetPath, width: size, height: size);
         }
-        // Return fallback icon if not found or while loading
         return Icon(iconsFallback, size: size, color: color);
       },
     );
@@ -203,14 +175,12 @@ class HeaderBoxHomeWid extends StatelessWidget {
           iconsFallback: Icons.beach_access,
           color: MyColors.blue,
         );
-
       case 'bus':
         return getAssetOrIcon(
           assetPath: "assets/icons/bus.png",
           iconsFallback: Icons.directions_bus,
           color: MyColors.blue,
         );
-
       case 'cab_enquiry':
       case 'cab':
         return getAssetOrIcon(
@@ -271,7 +241,7 @@ class HeaderBoxHomeWid extends StatelessWidget {
           assetPath: "assets/icons/visa.png",
           iconsFallback: Icons.event_seat,
           color: MyColors.blue,
-        ); // fallback icon
+        );
     }
   }
 

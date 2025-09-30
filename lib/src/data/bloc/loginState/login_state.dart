@@ -48,7 +48,7 @@ class LoginState with ChangeNotifier {
           userModel: _userModel!,
           userCredential: request,
         );
-        navigatorKey.currentState!.context.go('/homescreen');
+        navigatorKey.currentState!.context.go('/mainScreen');
         notifyListeners();
       } else {
         navigatorKey.currentState!.pop();

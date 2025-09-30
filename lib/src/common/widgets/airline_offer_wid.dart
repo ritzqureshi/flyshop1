@@ -23,7 +23,7 @@ class _AirlineOfferWidState extends State<AirlineOfferWid> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         // Header
-        Padding(
+        /*Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -31,15 +31,15 @@ class _AirlineOfferWidState extends State<AirlineOfferWid> {
               const Text(
                 "Airline Offers",
                 style: TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w500,
                   color: MyColors.black,
                 ),
               ),
             ],
           ),
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: 12),*/
         CarouselSlider.builder(
           itemCount: widget.destination.length,
           itemBuilder: (context, index, realIdx) {
@@ -52,7 +52,7 @@ class _AirlineOfferWidState extends State<AirlineOfferWid> {
             );
           },
           options: CarouselOptions(
-            height: 120,
+            height: 132,
             autoPlay: true,
             viewportFraction: 1.0,
             enlargeCenterPage: false,
@@ -75,17 +75,13 @@ class AirlineOfferCard extends StatelessWidget {
     return Column(
       children: [
         SizedBox(
-          height: 120,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(28),
-              child: FunctionsUtils.buildCachedImage(
-                travelBlog.image!,
-                fit: BoxFit.fill,
-                width: double.infinity,
-                // height: 140,
-              ),
+          height: 132,
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(16),
+            child: FunctionsUtils.buildCachedImage(
+              travelBlog.image!,
+              fit: BoxFit.fill,
+              // width: double.infinity,
             ),
           ),
         ),

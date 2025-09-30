@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 import '../colours.dart';
 import 'appbar_theme.dart';
@@ -14,6 +15,7 @@ class TAppTheme {
     primaryColor: MyColors.primaryColorOfApp,
     scaffoldBackgroundColor: MyColors.white,
     textTheme: TTextTheme.lightTextTheme,
+    fontFamily: GoogleFonts.poppins().fontFamily,
     elevatedButtonTheme: TElevatedButtonTheme.lightElevatedButtonTheme,
     appBarTheme: TAppBarTheme.lightAppBarTheme,
     inputDecorationTheme: TTextFormFieldTheme.lightInputDecorationTheme,
@@ -25,6 +27,7 @@ class TAppTheme {
     primaryColor: MyColors.primaryColorOfApp,
     scaffoldBackgroundColor: MyColors.black,
     textTheme: TTextTheme.darkTextTheme,
+    fontFamily: GoogleFonts.poppins().fontFamily,
     elevatedButtonTheme: TElevatedButtonTheme.darkElevatedButtonTheme,
     appBarTheme: TAppBarTheme.darkAppBarTheme,
     inputDecorationTheme: TTextFormFieldTheme.darkInputDecorationTheme,
@@ -43,6 +46,7 @@ class TTextTheme {
       fontSize: 24.0,
       fontWeight: FontWeight.w600,
       color: MyColors.black,
+      fontFamily: GoogleFonts.poppins().fontFamily,
     ),
     headlineSmall: const TextStyle().copyWith(
       fontSize: 18.0,

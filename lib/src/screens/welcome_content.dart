@@ -267,7 +267,8 @@ class _WelcomeScreenState extends State<WelcomeScreen> {
           onPressed: () {
             setState(() {
               if (isLoginUser && userData != null) {
-                context.go('/homescreen');
+                context.go('/mainScreen');
+                // context.go('/homescreen');
               } else {
                 _showLoginSheet(context);
               }
